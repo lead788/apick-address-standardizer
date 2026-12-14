@@ -1,0 +1,25 @@
+{
+  "name": "apick-address-standardizer",
+  "version": "1.0.0",
+  "description": "주소 표준화·코드 부여 — 흩어진 주소 목록을 표준 주소·우편번호·법정동 코드·PNU·좌표로 정리하는 데이터 정제 도구입니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "address-standardizer": "bin/address-standardizer.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/address-standardizer.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "address",
+    "data-cleaning"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

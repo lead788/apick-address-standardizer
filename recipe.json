@@ -1,0 +1,102 @@
+{
+  "id": "apick-address-standardizer",
+  "bin": "address-standardizer",
+  "title": "주소 표준화·코드 부여",
+  "description": "흩어진 주소 목록을 표준 주소·우편번호·법정동 코드·PNU·좌표로 정리하는 데이터 정제 도구입니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [
+      "address"
+    ],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_standardize",
+      "params": {
+        "address": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "표준주소",
+      "path": [
+        "normalized.full"
+      ]
+    },
+    {
+      "name": "도로명주소",
+      "path": [
+        "normalized.roadAddress"
+      ]
+    },
+    {
+      "name": "우편번호",
+      "path": [
+        "zipcode"
+      ]
+    },
+    {
+      "name": "법정동코드",
+      "path": [
+        "codes.bjdongCode"
+      ]
+    },
+    {
+      "name": "PNU",
+      "path": [
+        "codes.pnu"
+      ]
+    },
+    {
+      "name": "경도",
+      "path": [
+        "point.x"
+      ]
+    },
+    {
+      "name": "위도",
+      "path": [
+        "point.y"
+      ]
+    },
+    {
+      "name": "일치도",
+      "path": [
+        "confidence"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "정확 일치 아님",
+      "when": [
+        {
+          "col": "일치도",
+          "op": "ne",
+          "value": "exact"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "일치도"
+    },
+    {
+      "type": "flagged",
+      "title": "확인 필요"
+    }
+  ]
+}
